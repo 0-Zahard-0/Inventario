@@ -1,8 +1,15 @@
 import { LayoutDashboard, Package, BarChart3, LogOut, Box } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 export default function Sidebar() {
     const location = useLocation();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        localStorage.clear();
+        sessionStorage.clear();
+        navigate("/", { replace: true });
+    };
 
     const navigation = [
         { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
@@ -43,7 +50,11 @@ export default function Sidebar() {
             </nav>
 
             <div className="border-t border-slate-200 p-3 dark:border-slate-700">
-                <button className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-500/10 dark:hover:text-red-400">
+                <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-500/10 dark:hover:text-red-400"
+                >
                     <LogOut className="h-5 w-5" />
                     Logout
                 </button>

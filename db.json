@@ -107,29 +107,28 @@
       "status": "Low Stock"
     },
     {
-      "id": "14",
       "name": "Elgato Stream Deck",
       "sku": "ELG-STR-MK2",
       "price": 149,
-      "stock": 18,
+      "stock": 15,
       "category": "Peripherals",
-      "status": "In Stock"
+      "id": "14"
     },
     {
       "name": "GoPro Hero 12",
       "sku": "GOP-HER-12",
       "price": 500,
-      "stock": 2,
+      "stock": 0,
       "category": "Electronics",
       "id": "15"
     },
     {
-      "id": "faa2",
       "name": "GoPro Hero 13",
       "sku": "GOP-HER-13",
       "price": 550,
-      "stock": 6,
-      "category": "Electronics"
+      "stock": 0,
+      "category": "Electronics",
+      "id": "faa2"
     }
   ]
 }
