@@ -1,3 +1,5 @@
+import axios from 'axios';
+
 export interface Product {
     id?: string;
     name: string;
@@ -8,53 +10,29 @@ export interface Product {
     status?: "In Stock" | "Low Stock" | "Out of Stock";
 }
 
-const API_URL = "http://localhost:3000/products";
+const API = axios.create({
+    baseURL: "http://localhost:3000/products",
+    headers: { "Content-Type": "application/json" }
+});
 
 export const ProductService = {
     getAll: async (): Promise<Product[]> => {
-        try {
-            const response = await fetch(API_URL);
-            if (!response.ok) return [];
-            return await response.json();
-        } catch (error) {
-            return [];
-        }
+        const response = await API.get('');
+        return response.data;
     },
 
     create: async (product: Product): Promise<Product | null> => {
-        try {
-            const response = await fetch(API_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(product),
-            });
-            if (!response.ok) return null;
-            return await response.json();
-        } catch (error) {
-            return null;
-        }
+        const response = await API.post('', product);
+        return response.data;
     },
 
     update: async (id: string, product: Product): Promise<Product | null> => {
-        try {
-            const response = await fetch(`${API_URL}/${id}`, {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(product),
-            });
-            if (!response.ok) return null;
-            return await response.json();
-        } catch (error) {
-            return null;
-        }
+        const response = await API.put(`/${id}`, product);
+        return response.data;
     },
 
     delete: async (id: string): Promise<boolean> => {
-        try {
-            await fetch(`${API_URL}/${id}`, { method: "DELETE" });
-            return true;
-        } catch (error) {
-            return false;
-        }
+        await API.delete(`/${id}`);
+        return true;
     }
 };
