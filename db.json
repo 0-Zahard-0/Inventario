@@ -1,0 +1,134 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "MacBook Pro 16 M3",
+      "sku": "APP-MBP-16",
+      "price": 2499,
+      "stock": 12,
+      "category": "Electronics",
+      "status": "In Stock"
+    },
+    {
+      "id": "2",
+      "name": "AirPods Pro 2nd Gen",
+      "sku": "APP-POD-02",
+      "price": 249,
+      "stock": 45,
+      "category": "Audio",
+      "status": "In Stock"
+    },
+    {
+      "id": "3",
+      "name": "Samsung Odyssey G9",
+      "sku": "SAM-ODY-G9",
+      "price": 1299,
+      "stock": 2,
+      "category": "Monitors",
+      "status": "Low Stock"
+    },
+    {
+      "name": "Keychron Q1 Pro",
+      "sku": "KEY-Q1-V2",
+      "price": 199,
+      "stock": 2,
+      "category": "Peripherals",
+      "id": "4"
+    },
+    {
+      "id": "6",
+      "name": "Logitech MX Master 3S",
+      "sku": "LOG-MX3S-GR",
+      "price": 99,
+      "stock": 5,
+      "category": "Peripherals",
+      "status": "Low Stock"
+    },
+    {
+      "id": "7",
+      "name": "Dell XPS 15",
+      "sku": "DEL-XPS-15",
+      "price": 1899,
+      "stock": 8,
+      "category": "Electronics",
+      "status": "Low Stock"
+    },
+    {
+      "id": "8",
+      "name": "LG UltraGear 27",
+      "sku": "LG-27GP850",
+      "price": 449,
+      "stock": 20,
+      "category": "Monitors",
+      "status": "In Stock"
+    },
+    {
+      "id": "9",
+      "name": "iPad Air 5",
+      "sku": "APP-IPA-05",
+      "price": 599,
+      "stock": 3,
+      "category": "Electronics",
+      "status": "Low Stock"
+    },
+    {
+      "id": "10",
+      "name": "Razer BlackWidow V4",
+      "sku": "RZR-BW-V4",
+      "price": 169,
+      "stock": 10,
+      "category": "Peripherals",
+      "status": "Low Stock"
+    },
+    {
+      "name": "Asus ROG Zephyrus",
+      "sku": "ASU-ROG-G14",
+      "price": 1500,
+      "stock": 1,
+      "category": "Electronics",
+      "id": "11"
+    },
+    {
+      "id": "12",
+      "name": "Blue Yeti Microphone",
+      "sku": "BLU-YET-BLK",
+      "price": 129,
+      "stock": 30,
+      "category": "Audio",
+      "status": "In Stock"
+    },
+    {
+      "id": "13",
+      "name": "Herman Miller Aeron",
+      "sku": "HM-AER-B",
+      "price": 1450,
+      "stock": 1,
+      "category": "Furniture",
+      "status": "Low Stock"
+    },
+    {
+      "name": "Elgato Stream Deck",
+      "sku": "ELG-STR-MK2",
+      "price": 149,
+      "stock": 15,
+      "category": "Peripherals",
+      "id": "14"
+    },
+    {
+      "name": "GoPro Hero 12",
+      "sku": "GOP-HER-12",
+      "price": 500,
+      "stock": 0,
+      "category": "Electronics",
+      "id": "15"
+    },
+    {
+      "name": "GoPro Hero 13",
+      "sku": "GOP-HER-13",
+      "price": 550,
+      "stock": 0,
+      "category": "Electronics",
+      "id": "faa2"
+    }
+  ]
+}
