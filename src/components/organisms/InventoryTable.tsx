@@ -1,30 +1,37 @@
-import { useState } from "react";
-import { Edit2, Trash2, Search, Plus, ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Edit2, Search, Plus, ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
+import AddProductModal from "../molecules/AddProductModal";
+import { ProductService, type Product } from "../../services/productService";
 import { Button } from "../atoms/Button";
 import { Badge } from "../atoms/Badge";
 
-type Product = {
-    id: number;
-    name: string;
-    sku: string;
-    category: string;
-    price: number;
-    stock: number;
-    status: string;
-};
-
-const STATIC_PRODUCTS: Product[] = [
-    { id: 1, name: "MacBook Pro M3", sku: "LAP001", category: "Electronics", price: 2499, stock: 15, status: "In Stock" },
-    { id: 2, name: "iPhone 15 Pro", sku: "PHN002", category: "Electronics", price: 999, stock: 3, status: "Low Stock" },
-    { id: 3, name: "Sony WH-1000XM5", sku: "AUD004", category: "Electronics", price: 349, stock: 0, status: "Out of Stock" },
-    { id: 4, name: "Logitech MX Master 3", sku: "ACC003", category: "Accessories", price: 99, stock: 42, status: "In Stock" },
-    { id: 5, name: "Herman Miller Aeron", sku: "FUR005", category: "Furniture", price: 1200, stock: 8, status: "Low Stock" },
-];
-
 export default function InventoryTable() {
-    const [products] = useState<Product[]>(STATIC_PRODUCTS);
+    const [products, setProducts] = useState<Product[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState("");
+
     const [sortConfig, setSortConfig] = useState<{ key: keyof Product | 'status', direction: 'asc' | 'desc' } | null>(null);
+
+    const [isFormOpen, setIsFormOpen] = useState(false);
+    const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+
+    const loadProducts = async () => {
+        setIsLoading(true);
+        const data = await ProductService.getAll();
+        setProducts([...data].reverse());
+        setIsLoading(false);
+    };
+
+    useEffect(() => {
+        const initFetch = async () => {
+            try {
+                await loadProducts();
+            } catch (error) {
+                console.error("Error al cargar productos:", error);
+            }
+        };
+        initFetch();
+    }, []);
 
     const processedProducts = products
         .filter((product) => {
@@ -39,8 +46,8 @@ export default function InventoryTable() {
             if (!sortConfig) return 0;
             const { key, direction } = sortConfig;
 
-            let valueA: any = a[key as keyof Product];
-            let valueB: any = b[key as keyof Product];
+            let valueA: string | number = a[key as keyof Product] ?? '';
+            let valueB: string | number = b[key as keyof Product] ?? '';
 
             if (key === 'status') {
                 const getPriority = (stock: number) => {
@@ -51,7 +58,7 @@ export default function InventoryTable() {
                 valueA = getPriority(a.stock);
                 valueB = getPriority(b.stock);
             }
-            else if (typeof valueA === 'string') {
+            else if (typeof valueA === 'string' && typeof valueB === 'string') {
                 valueA = valueA.toLowerCase();
                 valueB = valueB.toLowerCase();
             }
@@ -74,9 +81,8 @@ export default function InventoryTable() {
         return sortConfig.direction === 'asc' ? <ArrowUp className="w-3 h-3 text-indigo-600" /> : <ArrowDown className="w-3 h-3 text-indigo-600" />;
     };
 
-    const handleCreate = () => console.log("Create modal");
-    const handleEdit = (product: Product) => console.log("Edit", product);
-    const confirmDelete = (product: Product) => console.log("Delete", product);
+    const handleCreate = () => { setEditingProduct(null); setIsFormOpen(true); };
+    const handleEdit = (product: Product) => { setEditingProduct(product); setIsFormOpen(true); };
 
     return (
         <>
@@ -116,7 +122,9 @@ export default function InventoryTable() {
                         </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100 dark:divide-slate-800 text-xs md:text-sm">
-                        {processedProducts.length === 0 ? (
+                        {isLoading ? (
+                            <tr><td colSpan={6} className="text-center py-8 text-gray-500">Loading...</td></tr>
+                        ) : processedProducts.length === 0 ? (
                             <tr><td colSpan={6} className="text-center py-8 text-gray-500">No products found</td></tr>
                         ) : (
                             processedProducts.map((product) => (
@@ -137,7 +145,6 @@ export default function InventoryTable() {
                                     <td className="px-2 py-3 md:px-6 md:py-4 text-right whitespace-nowrap sticky right-0 bg-white dark:bg-slate-900 z-10">
                                         <div className="flex justify-end gap-1 md:gap-2">
                                             <Button variant="ghost" size="icon" onClick={() => handleEdit(product)} className="text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20" icon={Edit2} />
-                                            <Button variant="ghost" size="icon" onClick={() => confirmDelete(product)} className="text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20" icon={Trash2} />
                                         </div>
                                     </td>
                                 </tr>
@@ -147,6 +154,7 @@ export default function InventoryTable() {
                     </table>
                 </div>
             </div>
+            <AddProductModal key={editingProduct ? editingProduct.id : 'new'} isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} onSuccess={loadProducts} productToEdit={editingProduct} />
         </>
     );
 }
