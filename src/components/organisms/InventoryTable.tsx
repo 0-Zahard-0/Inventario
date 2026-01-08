@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Edit2, Search, Plus, ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
+import { Edit2, Trash2, Search, Plus, ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
 import AddProductModal from "../molecules/AddProductModal";
+import DeleteConfirmationModal from "../molecules/DeleteConfirmationModal";
 import { ProductService, type Product } from "../../services/productService";
 import { Button } from "../atoms/Button";
 import { Badge } from "../atoms/Badge";
@@ -14,6 +15,7 @@ export default function InventoryTable() {
 
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+    const [productToDelete, setProductToDelete] = useState<Product | null>(null);
 
     const loadProducts = async () => {
         setIsLoading(true);
@@ -83,6 +85,14 @@ export default function InventoryTable() {
 
     const handleCreate = () => { setEditingProduct(null); setIsFormOpen(true); };
     const handleEdit = (product: Product) => { setEditingProduct(product); setIsFormOpen(true); };
+    const confirmDelete = (product: Product) => { setProductToDelete(product); };
+    const executeDelete = async () => {
+        if (productToDelete?.id) {
+            await ProductService.delete(productToDelete.id);
+            setProductToDelete(null);
+            loadProducts();
+        }
+    };
 
     return (
         <>
@@ -145,6 +155,7 @@ export default function InventoryTable() {
                                     <td className="px-2 py-3 md:px-6 md:py-4 text-right whitespace-nowrap sticky right-0 bg-white dark:bg-slate-900 z-10">
                                         <div className="flex justify-end gap-1 md:gap-2">
                                             <Button variant="ghost" size="icon" onClick={() => handleEdit(product)} className="text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20" icon={Edit2} />
+                                            <Button variant="ghost" size="icon" onClick={() => confirmDelete(product)} className="text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20" icon={Trash2} />
                                         </div>
                                     </td>
                                 </tr>
@@ -155,6 +166,7 @@ export default function InventoryTable() {
                 </div>
             </div>
             <AddProductModal key={editingProduct ? editingProduct.id : 'new'} isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} onSuccess={loadProducts} productToEdit={editingProduct} />
+            <DeleteConfirmationModal isOpen={!!productToDelete} onClose={() => setProductToDelete(null)} onConfirm={executeDelete} productName={productToDelete?.name || ''} />
         </>
     );
 }

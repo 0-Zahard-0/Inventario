@@ -28,22 +28,12 @@
       "status": "Low Stock"
     },
     {
-      "id": "4",
       "name": "Keychron Q1 Pro",
       "sku": "KEY-Q1-V2",
       "price": 199,
-      "stock": 0,
+      "stock": 2,
       "category": "Peripherals",
-      "status": "Out of Stock"
-    },
-    {
-      "id": "5",
-      "name": "Sony WH-1000XM5",
-      "sku": "SNY-XM5-BLK",
-      "price": 348,
-      "stock": 15,
-      "category": "Audio",
-      "status": "In Stock"
+      "id": "4"
     },
     {
       "id": "6",
@@ -126,12 +116,20 @@
       "status": "In Stock"
     },
     {
-      "name": "GoPro Hero 11",
-      "sku": "GOP-HER-11",
-      "price": 399,
-      "stock": 1,
+      "name": "GoPro Hero 12",
+      "sku": "GOP-HER-12",
+      "price": 500,
+      "stock": 2,
       "category": "Electronics",
       "id": "15"
+    },
+    {
+      "id": "faa2",
+      "name": "GoPro Hero 13",
+      "sku": "GOP-HER-13",
+      "price": 550,
+      "stock": 6,
+      "category": "Electronics"
     }
   ]
 }
