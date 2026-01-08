@@ -121,14 +121,14 @@
       "stock": 0,
       "category": "Electronics",
       "id": "15"
-    },
+    }
+  ],
+  "users": [
     {
-      "name": "GoPro Hero 13",
-      "sku": "GOP-HER-13",
-      "price": 550,
-      "stock": 0,
-      "category": "Electronics",
-      "id": "faa2"
+      "id": "1",
+      "email": "admin@inventario.com",
+      "password": "admin123",
+      "name": "Zahard"
     }
   ]
 }
