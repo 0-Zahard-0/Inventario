@@ -1,4 +1,4 @@
-import { LayoutDashboard, Package, BarChart3, Settings, LogOut, Box } from "lucide-react";
+import { LayoutDashboard, Package, BarChart3, LogOut, Box } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
 export default function Sidebar() {
@@ -8,7 +8,6 @@ export default function Sidebar() {
         { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
         { name: "Inventory", path: "/inventory", icon: Package },
         { name: "Reports", path: "/reports", icon: BarChart3 },
-        { name: "Settings", path: "/settings", icon: Settings },
     ];
 
     return (
